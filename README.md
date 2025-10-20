@@ -1,185 +1,139 @@
-# 🐾 Habit Pets - Gamified Habit Tracker
+# 🐾 Habit Pets
 
-A Next.js habit tracking app with virtual pets that grow as you build consistency! Track your habits, maintain streaks, and watch your pet evolve from baby to adult.
+A gamified habit tracking app where your virtual pet grows as you build consistency! Track your daily habits, maintain streaks, and watch your adorable companion thrive.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/avishbhatia/HabitPets)
 
 ## ✨ Features
 
-- **Google Authentication** - Secure login with your Gmail account
-- **Cloud Sync** - Your data is saved to Firebase Firestore and syncs across devices
-- **Habit Tracking** - Add, complete, and manage your daily habits
-- **Streak System** - Build consistency by completing all your habits daily
-- **Virtual Pets** - Choose from cute pets that grow based on your streak
-- **Progress Charts** - Visualize your weekly habit completion
-- **Pet Shop** - Browse and select different pets (free & premium)
-- **Responsive Design** - Works beautifully on desktop and mobile
+### 🎮 Gamification
+- **Interactive Pets**: Choose from multiple pets (dog, cat, hamster, dragon, unicorn!)
+- **Pet Stats**: Feed, play with, and care for your pet - they have hunger, happiness, energy, and health
+- **Dynamic Moods**: Your pet reacts to your habits and their needs
+- **Celebration Mode**: Complete all habits and watch your pet celebrate! 🎉
+
+### 📊 Habit Tracking
+- **Flexible Streaks**: Maintain your streak by completing at least one habit per day
+- **Backdate Entries**: Edit past days using the calendar view
+- **Points System**: Earn 10 points per completed habit
+- **Weekly Progress**: Beautiful chart showing your consistency
+
+### 🎨 Beautiful UI/UX
+- Modern gradient design inspired by Duolingo and Perplexity
+- Smooth animations and transitions
+- Responsive mobile-first design
+- Interactive calendar with visual progress indicators
+
+### 🔥 Demo Mode
+- **No Setup Required**: Try the app immediately with demo mode
+- Uses browser localStorage for data persistence
+- Perfect for testing before setting up Firebase
+
+### ☁️ Cloud Sync (Optional)
+- Firebase Authentication with Google Sign-in
+- Firestore database for cross-device sync
+- Secure and reliable data storage
 
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
+### Try It Now (Demo Mode)
+1. Visit the deployed app
+2. Click "Try Demo Mode"
+3. Start tracking habits immediately!
 
-```bash
-npm install
-```
+### Full Setup (with Cloud Sync)
 
-### 2. Configure Firebase
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/avishbhatia/HabitPets.git
+   cd HabitPets
+   ```
 
-**Important:** You need to set up Firebase to use authentication and data storage.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Follow the detailed guide in [`FIREBASE_SETUP.md`](./FIREBASE_SETUP.md) or quick steps:
+3. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
-2. Enable **Google Authentication**
-3. Create a **Firestore Database** (start in test mode)
-4. Get your Firebase config from Project Settings
-5. Create `.env.local` file:
+4. **Open [http://localhost:3000](http://localhost:3000)** in your browser
 
-```env
-NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key_here
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-```
+5. **Optional: Setup Firebase for cloud sync**
+   - Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
+   - Enable Google Authentication
+   - Create a Firestore database
+   - Copy your config to `.env.local`:
+     ```env
+     NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+     NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
+     NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+     NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+     NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+     NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+     ```
 
-### 3. Run Development Server
+See [SETUP_NOW.md](SETUP_NOW.md) for detailed Firebase setup instructions.
 
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) and sign in with Google!
-
-## 📁 Project Structure
-
-```
-habit-pets-starter/
-├── pages/
-│   ├── index.js          # Main habit dashboard
-│   ├── login.js          # Google authentication page
-│   ├── shop.js           # Pet selection and purchase
-│   ├── admin.js          # Admin panel (stub)
-│   └── _app.js           # App wrapper with AuthProvider
-├── components/
-│   └── PetCard.js        # Pet display component
-├── lib/
-│   ├── firebase.js       # Firebase initialization
-│   ├── authContext.js    # Authentication context & hooks
-│   ├── userService.js    # Firestore data operations
-│   └── pets.js           # Pet growth logic
-├── styles/
-│   └── globals.css       # Tailwind CSS styles
-└── FIREBASE_SETUP.md     # Detailed setup guide
-```
-
-## 🎮 How to Use
-
-1. **Sign In** - Use your Google account to log in
-2. **Add Habits** - Click "+ Add Habit" to create new habits
-3. **Check In** - Click "Check-in" when you complete a habit
-4. **Build Streaks** - Complete ALL habits to increase your streak
-5. **Watch Your Pet Grow**:
-   - 0-2 days: Baby 🍼
-   - 3-9 days: Teen 🎒
-   - 10+ days: Adult 🎓
-6. **Switch Pets** - Try different pets from the shop
-
-## 🔐 Authentication & Data
-
-- **Authentication**: Google OAuth via Firebase Auth
-- **Data Storage**: Firestore (NoSQL database)
-- **Data Structure**: Each user has their own document with habits, streaks, and pets
-- **Privacy**: Users can only access their own data
-
-## 💳 Stripe Integration (Optional)
-
-To enable premium pet purchases:
-
-1. Get Stripe test keys from [stripe.com](https://stripe.com)
-2. Add to `.env.local`:
-```env
-STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
-```
-3. Uncomment the Stripe code in `/pages/api/stripe/checkout.js`
-
-## 🚢 Deployment
-
-### Deploy to Vercel
-
-1. Push your code to GitHub
-2. Import project to [Vercel](https://vercel.com)
-3. Add environment variables in Vercel project settings
-4. Add your deployment domain to Firebase authorized domains
-
-### Firestore Security Rules (Production)
-
-Update rules in Firebase Console:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-```
-
-## 🛠 Tech Stack
+## 🛠️ Tech Stack
 
 - **Framework**: Next.js 14
 - **Styling**: Tailwind CSS
-- **Authentication**: Firebase Auth
-- **Database**: Cloud Firestore
 - **Charts**: Chart.js + react-chartjs-2
-- **Payments**: Stripe (optional)
+- **Authentication**: Firebase Auth
+- **Database**: Firestore
+- **Deployment**: Vercel
 
-## 📝 Available Scripts
+## 📱 Features in Detail
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
+### Pet System
+- **4 Stats**: Hunger, Happiness, Energy, Health
+- **7 Moods**: Happy, Excited, Sad, Hungry, Sleeping, Sick, Celebrating
+- **3 Actions**: Feed, Play, Pet
+- **Time Decay**: Stats naturally decrease over time, encouraging regular interaction
 
-## 🐛 Troubleshooting
+### Habit Tracking
+- Add/remove custom habits with targets
+- Check in habits throughout the day
+- Visual progress with completion percentages
+- Historical data with calendar view
 
-### "Firebase is not configured" error
-- Ensure `.env.local` exists with correct values
-- Restart the development server
+### Streak System
+- **Flexible**: Maintain streak with at least 1 habit per day
+- **Forgiving**: No pressure to complete everything
+- **Visual**: See your streak grow in real-time
 
-### Can't sign in with Google
-- Enable Google auth in Firebase Console
-- Check that popup blockers are disabled
-- Verify authorized domains include `localhost`
+## 🎯 Roadmap
 
-### Data not saving
-- Check Firestore database is created
-- Verify Firestore rules allow user writes
-- Check browser console for errors
+- [ ] Additional pet species (phoenix, slime, axolotl)
+- [ ] Achievement system with badges
+- [ ] Social features (share progress, compete with friends)
+- [ ] Custom pet accessories and customization
+- [ ] Habit categories and analytics
+- [ ] Reminder notifications
 
-## 📚 Learn More
+## 🤝 Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Firebase Documentation](https://firebase.google.com/docs)
-- [Tailwind CSS](https://tailwindcss.com/docs)
-- [Chart.js](https://www.chartjs.org/docs/)
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest new features
+- Submit pull requests
 
 ## 📄 License
 
-This is a starter template - feel free to use it for your projects!
+MIT License - feel free to use this project for learning or building your own habit tracker!
 
-## 🎯 Future Enhancements
+## 🙏 Acknowledgments
 
-- [ ] Daily reminders and notifications
-- [ ] Habit categories and tags
-- [ ] Social features (friend challenges)
-- [ ] More pet types and animations
-- [ ] Dark mode
-- [ ] Mobile app (React Native)
-- [ ] Habit statistics and insights
-- [ ] Achievement badges
+Inspired by:
+- Duolingo's gamification approach
+- Perplexity's modern UI design
+- Tamagotchi's virtual pet mechanics
 
 ---
 
-Built with ❤️ for better habits!
+Built with ❤️ by [Avish Bhatia](https://github.com/avishbhatia)
+
+**Start your habit journey today! 🚀**
